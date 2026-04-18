@@ -1,4 +1,5 @@
 import type { ModelUsed } from "@/lib/router";
+import type { AiProvider } from "@/lib/ai/types";
 import { getRuntimeConfig } from "@/lib/runtimeConfig";
 
 export type CostBreakdown = {
@@ -28,6 +29,44 @@ function splitTokens(totalTokens: number) {
   const inputTokens = Math.floor(safeTotal * 0.65);
   const outputTokens = safeTotal - inputTokens;
   return { inputTokens, outputTokens };
+}
+
+function rowFromPer1m(t: { input: number; output: number }): PriceRow {
+  return { inputUsdPer1k: t.input / 1000, outputUsdPer1k: t.output / 1000 };
+}
+
+export function estimateCostUsdForProvider(
+  modelUsed: ModelUsed,
+  provider: AiProvider,
+  tokens: number,
+) {
+  if (provider === "mock") return 0;
+  const { inputTokens, outputTokens } = splitTokens(tokens);
+  const p = getRuntimeConfig().pricingPer1mUsd;
+
+  let row: PriceRow;
+  switch (provider) {
+    case "openai":
+      row = rowFromPer1m(p.GPT_4O);
+      break;
+    case "openai-compatible":
+      row = rowFromPer1m(modelUsed === "LLAMA_3" ? p.LLAMA_3 : p.PHI_3_MINI);
+      break;
+    case "anthropic":
+      row = rowFromPer1m(modelUsed === "PHI_3_MINI" ? p.claudeHaiku : p.claude);
+      break;
+    case "google":
+      row = rowFromPer1m(modelUsed === "PHI_3_MINI" ? p.geminiFlash : p.geminiPro);
+      break;
+    case "mistral":
+      if (modelUsed === "GPT_4O") row = rowFromPer1m(p.mistralLarge);
+      else if (modelUsed === "LLAMA_3") row = rowFromPer1m(p.mistralMedium);
+      else row = rowFromPer1m(p.mistralSmall);
+      break;
+    default:
+      row = PRICE_TABLE_V1[modelUsed];
+  }
+  return ((row.inputUsdPer1k * inputTokens) + (row.outputUsdPer1k * outputTokens)) / 1000;
 }
 
 export function estimateCostUsd(model: ModelUsed, tokens: number) {
@@ -66,6 +105,29 @@ export function calculateSavings(model: ModelUsed, tokens: number): CostBreakdow
   const { inputTokens, outputTokens } = splitTokens(safeTokens);
   const gpt4oCostUsd = estimateCostUsd("GPT_4O", tokens);
   const selectedModelCostUsd = estimateCostUsd(model, tokens);
+  const savingsUsd = Math.max(0, gpt4oCostUsd - selectedModelCostUsd);
+  const savingsPercent = gpt4oCostUsd > 0 ? (savingsUsd / gpt4oCostUsd) * 100 : 0;
+
+  return {
+    tokens: safeTokens,
+    inputTokens,
+    outputTokens,
+    gpt4oCostUsd,
+    selectedModelCostUsd,
+    savingsUsd,
+    savingsPercent,
+  };
+}
+
+export function calculateSavingsWithProvider(
+  model: ModelUsed,
+  tokens: number,
+  provider: AiProvider,
+): CostBreakdown {
+  const safeTokens = Math.max(0, Math.floor(tokens));
+  const { inputTokens, outputTokens } = splitTokens(safeTokens);
+  const gpt4oCostUsd = estimateCostUsd("GPT_4O", tokens);
+  const selectedModelCostUsd = estimateCostUsdForProvider(model, provider, tokens);
   const savingsUsd = Math.max(0, gpt4oCostUsd - selectedModelCostUsd);
   const savingsPercent = gpt4oCostUsd > 0 ? (savingsUsd / gpt4oCostUsd) * 100 : 0;
 

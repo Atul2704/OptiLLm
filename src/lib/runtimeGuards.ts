@@ -6,7 +6,7 @@ type HitWindow = {
 type CacheEntry = {
   text: string;
   tokens: number;
-  provider: "openai" | "openai-compatible" | "mock";
+  provider: "openai" | "openai-compatible" | "anthropic" | "google" | "mistral" | "mock";
   rawModel: string;
   fallbackReason: string | null;
   expiresAt: number;

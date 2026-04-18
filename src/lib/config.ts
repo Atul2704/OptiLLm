@@ -15,6 +15,20 @@ export type AppConfigShape = {
   llama3OutputPer1m: number;
   phi3InputPer1m: number;
   phi3OutputPer1m: number;
+  claudeInputPer1m: number;
+  claudeOutputPer1m: number;
+  claudeHaikuInputPer1m: number;
+  claudeHaikuOutputPer1m: number;
+  geminiProInputPer1m: number;
+  geminiProOutputPer1m: number;
+  geminiFlashInputPer1m: number;
+  geminiFlashOutputPer1m: number;
+  mistralLargeInputPer1m: number;
+  mistralLargeOutputPer1m: number;
+  mistralMediumInputPer1m: number;
+  mistralMediumOutputPer1m: number;
+  mistralSmallInputPer1m: number;
+  mistralSmallOutputPer1m: number;
   slackWebhookUrl: string | null;
   dailySpendAlertUsd: number | null;
   fallbackRateAlertPercent: number | null;
@@ -35,25 +49,6 @@ export async function getAppConfig(): Promise<AppConfigShape> {
     where: { id: "singleton" },
     update: {},
     create: { id: "singleton" },
-    select: {
-      abTestEnabled: true,
-      abWeightCostAware: true,
-      abWeightAlwaysGpt4o: true,
-      abWeightConservative: true,
-      rateLimitPerMinute: true,
-      cacheTtlMs: true,
-      defaultMonthlyBudgetUsd: true,
-      defaultMonthlyTokenLimit: true,
-      gpt4oInputPer1m: true,
-      gpt4oOutputPer1m: true,
-      llama3InputPer1m: true,
-      llama3OutputPer1m: true,
-      phi3InputPer1m: true,
-      phi3OutputPer1m: true,
-      slackWebhookUrl: true,
-      dailySpendAlertUsd: true,
-      fallbackRateAlertPercent: true,
-    },
   });
 
   const value: AppConfigShape = {
@@ -71,6 +66,20 @@ export async function getAppConfig(): Promise<AppConfigShape> {
     llama3OutputPer1m: Number(row.llama3OutputPer1m),
     phi3InputPer1m: Number(row.phi3InputPer1m),
     phi3OutputPer1m: Number(row.phi3OutputPer1m),
+    claudeInputPer1m: Number(row.claudeInputPer1m),
+    claudeOutputPer1m: Number(row.claudeOutputPer1m),
+    claudeHaikuInputPer1m: Number(row.claudeHaikuInputPer1m),
+    claudeHaikuOutputPer1m: Number(row.claudeHaikuOutputPer1m),
+    geminiProInputPer1m: Number(row.geminiProInputPer1m),
+    geminiProOutputPer1m: Number(row.geminiProOutputPer1m),
+    geminiFlashInputPer1m: Number(row.geminiFlashInputPer1m),
+    geminiFlashOutputPer1m: Number(row.geminiFlashOutputPer1m),
+    mistralLargeInputPer1m: Number(row.mistralLargeInputPer1m),
+    mistralLargeOutputPer1m: Number(row.mistralLargeOutputPer1m),
+    mistralMediumInputPer1m: Number(row.mistralMediumInputPer1m),
+    mistralMediumOutputPer1m: Number(row.mistralMediumOutputPer1m),
+    mistralSmallInputPer1m: Number(row.mistralSmallInputPer1m),
+    mistralSmallOutputPer1m: Number(row.mistralSmallOutputPer1m),
     slackWebhookUrl: row.slackWebhookUrl ?? null,
     dailySpendAlertUsd: row.dailySpendAlertUsd != null ? Number(row.dailySpendAlertUsd) : null,
     fallbackRateAlertPercent: row.fallbackRateAlertPercent ?? null,
@@ -79,4 +88,3 @@ export async function getAppConfig(): Promise<AppConfigShape> {
   cached = { value, expiresAt: now + CACHE_MS };
   return value;
 }
-

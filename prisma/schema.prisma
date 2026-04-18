@@ -29,6 +29,13 @@ model User {
   monthlyBudgetUsd Decimal? @db.Decimal(10, 2)
   monthlyTokenLimit Int?
 
+  // Billing fields
+  stripeCustomerId String? @unique
+  stripeSubscriptionId String? @unique
+  stripeSubscriptionStatus String?
+  stripePriceId String?
+  subscriptionCurrentPeriodEnd DateTime?
+
   prompts   Prompt[]
 }
 
@@ -83,6 +90,21 @@ model AppConfig {
   llama3OutputPer1m Decimal @default(0.79) @db.Decimal(12, 6)
   phi3InputPer1m Decimal @default(0.05) @db.Decimal(12, 6)
   phi3OutputPer1m Decimal @default(0.08) @db.Decimal(12, 6)
+
+  claudeInputPer1m Decimal @default(3.00) @db.Decimal(12, 6)
+  claudeOutputPer1m Decimal @default(15.00) @db.Decimal(12, 6)
+  claudeHaikuInputPer1m Decimal @default(0.25) @db.Decimal(12, 6)
+  claudeHaikuOutputPer1m Decimal @default(1.25) @db.Decimal(12, 6)
+  geminiProInputPer1m Decimal @default(1.25) @db.Decimal(12, 6)
+  geminiProOutputPer1m Decimal @default(5.00) @db.Decimal(12, 6)
+  geminiFlashInputPer1m Decimal @default(0.075) @db.Decimal(12, 6)
+  geminiFlashOutputPer1m Decimal @default(0.30) @db.Decimal(12, 6)
+  mistralLargeInputPer1m Decimal @default(2.00) @db.Decimal(12, 6)
+  mistralLargeOutputPer1m Decimal @default(6.00) @db.Decimal(12, 6)
+  mistralMediumInputPer1m Decimal @default(0.40) @db.Decimal(12, 6)
+  mistralMediumOutputPer1m Decimal @default(0.40) @db.Decimal(12, 6)
+  mistralSmallInputPer1m Decimal @default(0.20) @db.Decimal(12, 6)
+  mistralSmallOutputPer1m Decimal @default(0.20) @db.Decimal(12, 6)
 
   // Alerting
   slackWebhookUrl String?

@@ -27,7 +27,7 @@ type RouterResult = {
   confidence: number;
   strategy: string;
   modelUsed: "PHI_3_MINI" | "LLAMA_3" | "GPT_4O";
-  provider: "openai" | "openai-compatible" | "mock";
+  provider: "openai" | "openai-compatible" | "anthropic" | "google" | "mistral" | "mock";
   rawModel: string;
   fallbackReason: string | null;
   cacheHit: boolean;

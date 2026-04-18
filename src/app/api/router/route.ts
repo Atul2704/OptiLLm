@@ -3,7 +3,7 @@ import { z } from "zod";
 import { classifyPrompt } from "@/lib/classifier";
 import { routeModel } from "@/lib/router";
 import { generateRoutedCompletion } from "@/lib/ai";
-import { calculateSavings } from "@/lib/costCalculator";
+import { calculateSavingsWithProvider } from "@/lib/costCalculator";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
 import { checkUserMonthlyLimits } from "@/lib/quota";
@@ -53,6 +53,13 @@ export async function POST(req: Request) {
         GPT_4O: { input: config.gpt4oInputPer1m, output: config.gpt4oOutputPer1m },
         LLAMA_3: { input: config.llama3InputPer1m, output: config.llama3OutputPer1m },
         PHI_3_MINI: { input: config.phi3InputPer1m, output: config.phi3OutputPer1m },
+        claude: { input: config.claudeInputPer1m, output: config.claudeOutputPer1m },
+        claudeHaiku: { input: config.claudeHaikuInputPer1m, output: config.claudeHaikuOutputPer1m },
+        geminiPro: { input: config.geminiProInputPer1m, output: config.geminiProOutputPer1m },
+        geminiFlash: { input: config.geminiFlashInputPer1m, output: config.geminiFlashOutputPer1m },
+        mistralLarge: { input: config.mistralLargeInputPer1m, output: config.mistralLargeOutputPer1m },
+        mistralMedium: { input: config.mistralMediumInputPer1m, output: config.mistralMediumOutputPer1m },
+        mistralSmall: { input: config.mistralSmallInputPer1m, output: config.mistralSmallOutputPer1m },
       },
     });
   }
@@ -111,7 +118,7 @@ export async function POST(req: Request) {
         setCachedCompletion(promptText, modelUsed, result);
         return result;
       });
-  const savings = calculateSavings(modelUsed, ai.tokens);
+  const savings = calculateSavingsWithProvider(modelUsed, ai.tokens, ai.provider);
 
   const log = await prisma.prompt
     .create({

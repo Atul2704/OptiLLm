@@ -30,6 +30,20 @@ type Config = {
   llama3OutputPer1m: number;
   phi3InputPer1m: number;
   phi3OutputPer1m: number;
+  claudeInputPer1m: number;
+  claudeOutputPer1m: number;
+  claudeHaikuInputPer1m: number;
+  claudeHaikuOutputPer1m: number;
+  geminiProInputPer1m: number;
+  geminiProOutputPer1m: number;
+  geminiFlashInputPer1m: number;
+  geminiFlashOutputPer1m: number;
+  mistralLargeInputPer1m: number;
+  mistralLargeOutputPer1m: number;
+  mistralMediumInputPer1m: number;
+  mistralMediumOutputPer1m: number;
+  mistralSmallInputPer1m: number;
+  mistralSmallOutputPer1m: number;
   slackWebhookUrl: string | null;
   dailySpendAlertUsd: number | null;
   fallbackRateAlertPercent: number | null;
@@ -311,6 +325,129 @@ export default function AdminSettingsPage() {
                       value={String(config.phi3OutputPer1m)}
                       onChange={(e) =>
                         setConfig((p) => (p ? { ...p, phi3OutputPer1m: Number(e.target.value) } : p))
+                      }
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div className="text-xs font-medium text-white/70">Multi-provider reference pricing (USD / 1M tokens)</div>
+              <div className="grid gap-3 md:grid-cols-3">
+                <div className="rounded-xl border border-white/10 bg-white/5 p-3">
+                  <div className="text-xs text-white/60">Claude Sonnet (GPT-4o tier)</div>
+                  <div className="grid grid-cols-2 gap-2">
+                    <Input
+                      value={String(config.claudeInputPer1m)}
+                      onChange={(e) =>
+                        setConfig((p) => (p ? { ...p, claudeInputPer1m: Number(e.target.value) } : p))
+                      }
+                    />
+                    <Input
+                      value={String(config.claudeOutputPer1m)}
+                      onChange={(e) =>
+                        setConfig((p) => (p ? { ...p, claudeOutputPer1m: Number(e.target.value) } : p))
+                      }
+                    />
+                  </div>
+                </div>
+                <div className="rounded-xl border border-white/10 bg-white/5 p-3">
+                  <div className="text-xs text-white/60">Claude Haiku (Phi tier)</div>
+                  <div className="grid grid-cols-2 gap-2">
+                    <Input
+                      value={String(config.claudeHaikuInputPer1m)}
+                      onChange={(e) =>
+                        setConfig((p) => (p ? { ...p, claudeHaikuInputPer1m: Number(e.target.value) } : p))
+                      }
+                    />
+                    <Input
+                      value={String(config.claudeHaikuOutputPer1m)}
+                      onChange={(e) =>
+                        setConfig((p) => (p ? { ...p, claudeHaikuOutputPer1m: Number(e.target.value) } : p))
+                      }
+                    />
+                  </div>
+                </div>
+                <div className="rounded-xl border border-white/10 bg-white/5 p-3">
+                  <div className="text-xs text-white/60">Gemini Pro (LLaMA+ tier)</div>
+                  <div className="grid grid-cols-2 gap-2">
+                    <Input
+                      value={String(config.geminiProInputPer1m)}
+                      onChange={(e) =>
+                        setConfig((p) => (p ? { ...p, geminiProInputPer1m: Number(e.target.value) } : p))
+                      }
+                    />
+                    <Input
+                      value={String(config.geminiProOutputPer1m)}
+                      onChange={(e) =>
+                        setConfig((p) => (p ? { ...p, geminiProOutputPer1m: Number(e.target.value) } : p))
+                      }
+                    />
+                  </div>
+                </div>
+                <div className="rounded-xl border border-white/10 bg-white/5 p-3">
+                  <div className="text-xs text-white/60">Gemini Flash (Phi tier)</div>
+                  <div className="grid grid-cols-2 gap-2">
+                    <Input
+                      value={String(config.geminiFlashInputPer1m)}
+                      onChange={(e) =>
+                        setConfig((p) => (p ? { ...p, geminiFlashInputPer1m: Number(e.target.value) } : p))
+                      }
+                    />
+                    <Input
+                      value={String(config.geminiFlashOutputPer1m)}
+                      onChange={(e) =>
+                        setConfig((p) => (p ? { ...p, geminiFlashOutputPer1m: Number(e.target.value) } : p))
+                      }
+                    />
+                  </div>
+                </div>
+                <div className="rounded-xl border border-white/10 bg-white/5 p-3">
+                  <div className="text-xs text-white/60">Mistral Large (GPT-4o tier)</div>
+                  <div className="grid grid-cols-2 gap-2">
+                    <Input
+                      value={String(config.mistralLargeInputPer1m)}
+                      onChange={(e) =>
+                        setConfig((p) => (p ? { ...p, mistralLargeInputPer1m: Number(e.target.value) } : p))
+                      }
+                    />
+                    <Input
+                      value={String(config.mistralLargeOutputPer1m)}
+                      onChange={(e) =>
+                        setConfig((p) => (p ? { ...p, mistralLargeOutputPer1m: Number(e.target.value) } : p))
+                      }
+                    />
+                  </div>
+                </div>
+                <div className="rounded-xl border border-white/10 bg-white/5 p-3">
+                  <div className="text-xs text-white/60">Mistral Medium (LLaMA tier)</div>
+                  <div className="grid grid-cols-2 gap-2">
+                    <Input
+                      value={String(config.mistralMediumInputPer1m)}
+                      onChange={(e) =>
+                        setConfig((p) => (p ? { ...p, mistralMediumInputPer1m: Number(e.target.value) } : p))
+                      }
+                    />
+                    <Input
+                      value={String(config.mistralMediumOutputPer1m)}
+                      onChange={(e) =>
+                        setConfig((p) => (p ? { ...p, mistralMediumOutputPer1m: Number(e.target.value) } : p))
+                      }
+                    />
+                  </div>
+                </div>
+                <div className="rounded-xl border border-white/10 bg-white/5 p-3">
+                  <div className="text-xs text-white/60">Mistral Small (Phi tier)</div>
+                  <div className="grid grid-cols-2 gap-2">
+                    <Input
+                      value={String(config.mistralSmallInputPer1m)}
+                      onChange={(e) =>
+                        setConfig((p) => (p ? { ...p, mistralSmallInputPer1m: Number(e.target.value) } : p))
+                      }
+                    />
+                    <Input
+                      value={String(config.mistralSmallOutputPer1m)}
+                      onChange={(e) =>
+                        setConfig((p) => (p ? { ...p, mistralSmallOutputPer1m: Number(e.target.value) } : p))
                       }
                     />
                   </div>
