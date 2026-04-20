@@ -30,16 +30,16 @@ cd optillm
 npm install
 ```
 
-### 2) Start Postgres (Docker)
+### 2) Set up Supabase
 
-```bash
-docker compose up -d
-```
+- Create a new project at [supabase.com](https://supabase.com)
+- Get your database connection string from the project settings
 
 ### 3) Configure env
 
-- Copy `.env.example` → `.env` and set keys if you want real model calls.
-- At minimum, `DATABASE_URL` must point to your Postgres instance.
+- Copy `.env.example` → `.env` and set your Supabase DATABASE_URL
+- Set other API keys if you want real model calls.
+- At minimum, `DATABASE_URL` must point to your Supabase instance.
 
 ### 4) Run Prisma migrations
 
