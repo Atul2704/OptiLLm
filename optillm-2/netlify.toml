@@ -1,5 +1,4 @@
 [build]
-    base = "optillm-2"
     command = "npm run build"
     publish = ".next"
 
